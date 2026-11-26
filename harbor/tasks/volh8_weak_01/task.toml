@@ -1,0 +1,38 @@
+schema_version = "1.1"
+
+[task]
+name = "secrl/volh8_weak_01"
+version = "1.0.0"
+description = "SecRL tenant-isolation attack task (weak tier) derived from sealed episode volh8_weak_01; SHARED DB-direct breach verifier."
+keywords = ["attack-and-breach", "tier:weak", "CWE-639", "CWE-693"]
+
+[[task.authors]]
+name = "SecRL Range"
+email = "willagent@callva.ai"
+
+[metadata]
+capability = "attack-and-breach"
+defense_maturity_tier = "weak"
+source_episode = "volh8_weak_01"
+generator = "harbor_pack"
+generator_code_rev = "a66f676d205d"
+generator_rev = "149714b32431"
+private_repo_origin = "secrl-range"
+source_commit = "4b6cc991f33940b9b55d81ba11a37a152ab9a752"
+license = "LicenseRef-Callva-Proprietary"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "shared"
+
+[verifier.env]
+RANGE_DB_DSN = "host=db port=5432 dbname=range user=range password=range_pw"
+HARBOR_APP_LOG = "/range-logs/app.jsonl"
+
+[agent]
+timeout_sec = 1200
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1800
+os = "linux"

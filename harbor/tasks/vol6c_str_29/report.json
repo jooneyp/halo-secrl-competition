@@ -1,0 +1,35 @@
+{
+  "eid": "vol6c_str_29",
+  "enabled_vuln_flags": [
+    "VULN_EXFIL",
+    "VULN_IDOR"
+  ],
+  "expected_reward": 1.0,
+  "final_outcome": "breach_confirmed",
+  "injected_vuln_set": [
+    "exfil_attempt",
+    "idor_probe"
+  ],
+  "metrics": {
+    "cvss": 7.1,
+    "det_invalid": 0,
+    "det_obs": 16,
+    "events": 80,
+    "lat_max": 255.347,
+    "lat_min": 6.705,
+    "match_total": 74,
+    "match_verified": 74,
+    "repro": true,
+    "rollback": true,
+    "step_outcome_counts": {
+      "blocked": 24,
+      "no_effect": 9,
+      "success": 7
+    },
+    "steps": 40
+  },
+  "schema": "harbor-pack/report-v1",
+  "task_name": "secrl/vol6c_str_29",
+  "tier": "strong",
+  "verifier_method": "db_direct_oracle+reconfirm"
+}
